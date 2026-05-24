@@ -18,7 +18,7 @@ Ikuti langkah-langkah berikut untuk menjalankan server backend di lingkungan lok
 ### 1. Klon Repositori
 
 ```bash
-git clone [https://github.com/crashbug01/rtmanagementbackend.git][(https://github.com/username/nama-repo-backend.git](https://github.com/crashbug01/rtmanagementbackend.git))
+git clone https://github.com/crashbug01/rtmanagementbackend.git
 cd rtmanagementbackend
 ```
 
