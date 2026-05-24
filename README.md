@@ -18,8 +18,8 @@ Ikuti langkah-langkah berikut untuk menjalankan server backend di lingkungan lok
 ### 1. Klon Repositori
 
 ```bash
-git clone [https://github.com/username/nama-repo-backend.git](https://github.com/username/nama-repo-backend.git)
-cd nama-repo-backend
+git clone [https://github.com/crashbug01/rtmanagementbackend.git][(https://github.com/username/nama-repo-backend.git](https://github.com/crashbug01/rtmanagementbackend.git))
+cd rtmanagementbackend
 ```
 
 ### 2. Instal Dependensi PHP
@@ -101,7 +101,6 @@ Semua endpoint di bawah ini menggunakan prefiks `/api`. Endpoint terproteksi mem
 #### 👤 Autentikasi & Sesi
 
 - `POST /api/logout` - Menghapus token aktif dan keluar dari sistem.
-- `GET /api/user` - Mengambil data profil pengguna yang sedang login.
 
 #### 🏠 Manajemen Rumah (Houses)
 
@@ -109,7 +108,6 @@ Semua endpoint di bawah ini menggunakan prefiks `/api`. Endpoint terproteksi mem
 - `POST /api/houses` - Menambahkan unit rumah baru.
 - `GET /api/houses/{id}` - Melihat detail unit rumah spesifik.
 - `PUT|PATCH /api/houses/{id}` - Memperbarui data kode/identitas rumah.
-- `DELETE /api/houses/{id}` - Menghapus data unit rumah.
 - `POST /api/houses/{id}/assign` - Menghubungkan/menempatkan warga ke dalam rumah.
 - `POST /api/houses/{id}/empty` - Mengosongkan status hunian rumah.
 
@@ -119,7 +117,6 @@ Semua endpoint di bawah ini menggunakan prefiks `/api`. Endpoint terproteksi mem
 - `POST /api/residents` - Mendaftarkan data warga baru.
 - `GET /api/residents/{id}` - Melihat detail data warga spesifik.
 - `PUT|PATCH /api/residents/{id}` - Memperbarui data profil warga.
-- `DELETE /api/residents/{id}` - Menghapus data warga dari sistem.
 
 #### 💰 Pembayaran Iuran (Payments)
 
@@ -127,15 +124,11 @@ Semua endpoint di bawah ini menggunakan prefiks `/api`. Endpoint terproteksi mem
 - `POST /api/payments` - Mencatat transaksi pembayaran iuran baru.
 - `GET /api/payments/{id}` - Melihat detail slip iuran spesifik.
 - `PUT|PATCH /api/payments/{id}` - Memperbarui nominal atau data pembayaran iuran.
-- `DELETE /api/payments/{id}` - Menghapus riwayat data pembayaran.
 
 #### 📉 Pengeluaran Kas (Expenses)
 
 - `GET /api/expenses` - Mengambil daftar pengeluaran keuangan kas.
 - `POST /api/expenses` - Mencatat data pengeluaran kas baru.
-- `GET /api/expenses/{id}` - Melihat detail data pengeluaran spesifik.
-- `PUT|PATCH /api/expenses/{id}` - Memperbarui rekaman data pengeluaran.
-- `DELETE /api/expenses/{id}` - Menghapus rekaman data pengeluaran.
 
 #### 📊 Laporan Grafik & Ringkasan (Dashboard)
 
