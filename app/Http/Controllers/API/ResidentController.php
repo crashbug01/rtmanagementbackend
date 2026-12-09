@@ -62,9 +62,10 @@ class ResidentController extends Controller
         ]);
 
         if ($request->hasFile('foto_ktp')) {
-            // Hapus foto lama jika ada
-            if ($resident->foto_ktp)
-                Storage::disk('public')->delete($resident->foto_ktp);
+            // Hapus foto lama jika ada. Pakai path asli, karena accessor mengembalikan URL
+            if ($oldPath = $resident->getRawOriginal('foto_ktp')) {
+                Storage::disk('public')->delete($oldPath);
+            }
 
             $path = $request->file('foto_ktp')->store('ktp', 'public');
             $validated['foto_ktp'] = $path;
@@ -77,8 +78,23 @@ class ResidentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Resident $resident)
     {
-        //
+        // Warga yang punya riwayat hunian atau pembayaran tidak boleh dihapus,
+        // karena cascade di database akan ikut menghapus catatan tersebut
+        if ($resident->houseHistories()->exists() || $resident->payments()->exists()) {
+            return response()->json([
+                'message' => 'Warga tidak dapat dihapus karena memiliki riwayat hunian atau pembayaran'
+            ], 409);
+        }
+
+        $path = $resident->getRawOriginal('foto_ktp');
+        $resident->delete();
+
+        if ($path) {
+            Storage::disk('public')->delete($path);
+        }
+
+        return response()->json(['message' => 'Data penghuni berhasil dihapus']);
     }
 }
